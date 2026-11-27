@@ -14,7 +14,7 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}
 .upd{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:30;display:flex;align-items:center;gap:12px;background:var(--fg);color:var(--bg);padding:8px 8px 8px 16px;border-radius:999px;font:700 .9rem var(--font);box-shadow:0 8px 24px rgba(0,0,0,.3);white-space:nowrap}
 .upd button{font:800 .85rem var(--font);border:0;border-radius:999px;padding:8px 14px;background:var(--rojo,var(--accent));color:#fff;cursor:pointer}</style>
-<script>window.__PWA=true;window.__APP_VERSION="2026.11.21-2";</script>
+<script>window.__PWA=true;window.__APP_VERSION="2026.11.27-1";</script>
 </head>
 <body>
 <div id="upd" class="upd" hidden>Hay una versión nueva <button type="button">Actualizar</button></div>
@@ -353,7 +353,7 @@ const DEFAULT = {
       {id:'latc',name:'Elevación lateral en polea (un brazo)',type:'fuerza',sets:3,reps:'12-15 c/brazo',weight:5,rest:45},
       {id:'pred',name:'Curl predicador barra EZ',type:'fuerza',sets:3,reps:'10-12',weight:20,rest:90},
       {id:'mart',name:'Curl martillo sentado',type:'fuerza',sets:3,reps:'10-12',weight:14,rest:90}
-    ]},
+    ], alt:'espaldaC'},
     espalda2: {name:'Espalda B · bíceps', color:'espalda', exercises:[
       {id:'dom',name:'Dominadas (agarre abierto)',type:'fuerza',sets:4,reps:'6-10',weight:0,rest:150},
       {id:'remov',name:'Remo sentado con V (polea)',type:'fuerza',sets:3,reps:'10-12',weight:45,rest:120},
@@ -361,7 +361,7 @@ const DEFAULT = {
       {id:'lats',name:'Elevaciones laterales sentado',type:'fuerza',sets:3,reps:'12-15',weight:10,rest:60},
       {id:'pred',name:'Curl predicador barra EZ',type:'fuerza',sets:3,reps:'10-12',weight:20,rest:90},
       {id:'mart',name:'Curl martillo sentado',type:'fuerza',sets:3,reps:'10-12',weight:14,rest:90}
-    ]},
+    ], alt:'espaldaC'},
     pecho: {name:'Pecho A · tríceps', color:'pecho', exercises:[
       {id:'banca',name:'Press banca con barra',type:'fuerza',sets:4,reps:'8-11',weight:60,rest:150},
       {id:'incl',name:'Press inclinado mancuernas',type:'fuerza',sets:3,reps:'10-12',weight:20,rest:120},
@@ -370,7 +370,7 @@ const DEFAULT = {
       {id:'push',name:'Pushdown con soga',type:'fuerza',sets:3,reps:'10-12',weight:30,rest:75},
       {id:'lats',name:'Elevaciones laterales sentado',type:'fuerza',sets:3,reps:'12-15',weight:10,rest:60},
       {id:'remo',name:'Remo (máquina, cardio)',type:'cardio',sets:1,reps:'12',weight:0,rest:0}
-    ]},
+    ], alt:'pechoC'},
     pecho2: {name:'Pecho B · tríceps', color:'pecho', exercises:[
       {id:'banca',name:'Press banca con barra',type:'fuerza',sets:4,reps:'8-11',weight:60,rest:150},
       {id:'incl',name:'Press inclinado mancuernas',type:'fuerza',sets:3,reps:'10-12',weight:20,rest:120},
@@ -379,7 +379,7 @@ const DEFAULT = {
       {id:'extoh',name:'Extensión de tríceps sobre la cabeza (polea)',type:'fuerza',sets:3,reps:'10-15',weight:20,rest:75},
       {id:'latc',name:'Elevación lateral en polea (un brazo)',type:'fuerza',sets:3,reps:'12-15 c/brazo',weight:5,rest:45},
       {id:'remo',name:'Remo (máquina, cardio)',type:'cardio',sets:1,reps:'12',weight:0,rest:0}
-    ]},
+    ], alt:'pechoC'},
     piernas: {name:'Piernas · glúteo', color:'piernas', exercises:[
       {id:'hiptL',name:'Hip thrust en máquina',type:'fuerza',sets:3,reps:'10-15',weight:0,rest:90},
       {id:'prensag',name:'Prensa pies altos y abiertos',type:'fuerza',sets:3,reps:'12-15',weight:135,rest:90},
@@ -390,7 +390,7 @@ const DEFAULT = {
       {id:'addm',name:'Aductores en máquina',type:'fuerza',sets:2,reps:'15',weight:0,rest:60},
       {id:'gemL',name:'Gemelo en prensa',type:'fuerza',sets:4,reps:'15-20',weight:0,rest:60},
       {id:'elevp',name:'Elevaciones de piernas colgado',type:'fuerza',sets:3,reps:'10-15',weight:0,rest:75}
-    ]},
+    ], alt:'casaG'},
     piernas2: {name:'Piernas · pesado', color:'piernas', exercises:[
       {id:'hack',name:'Hack squat',type:'fuerza',sets:4,reps:'6-10',weight:0,rest:150},
       {id:'hipt',name:'Hip thrust en máquina',type:'fuerza',sets:3,reps:'8-10',weight:0,rest:120},
@@ -399,6 +399,30 @@ const DEFAULT = {
       {id:'gem',name:'Gemelo en prensa',type:'fuerza',sets:4,reps:'10-12',weight:0,rest:60},
       {id:'crunch',name:'Crunch en polea',type:'fuerza',sets:3,reps:'12-15',weight:0,rest:60}
     ], alt:'casa'},
+    espaldaC: {name:'Espalda · en casa', color:'espalda', exercises:[
+      {id:'brow',name:'Remo con barra inclinado',type:'fuerza',sets:4,reps:'8-12',weight:40,rest:120},
+      {id:'mrow',name:'Remo con mancuerna a un brazo (por brazo)',type:'fuerza',sets:3,reps:'10-12',weight:12.5,rest:45},
+      {id:'pajm',name:'Pájaro con mancuernas',type:'fuerza',sets:3,reps:'15',weight:5,rest:60},
+      {id:'latm',name:'Elevaciones laterales con mancuernas',type:'fuerza',sets:3,reps:'12-15',weight:7.5,rest:60},
+      {id:'curlb',name:'Curl con barra',type:'fuerza',sets:3,reps:'10-12',weight:25,rest:150},
+      {id:'martc',name:'Curl martillo sentado',type:'fuerza',sets:3,reps:'10-12',weight:12.5,rest:90}
+    ]},
+    pechoC: {name:'Pecho · en casa', color:'pecho', exercises:[
+      {id:'pbm',name:'Press banca con mancuernas',type:'fuerza',sets:4,reps:'8-12',weight:12.5,rest:150},
+      {id:'flex',name:'Flexiones con pies elevados',type:'fuerza',sets:3,reps:'10-20',weight:0,rest:120},
+      {id:'apm',name:'Aperturas con mancuernas',type:'fuerza',sets:3,reps:'10-12',weight:10,rest:90},
+      {id:'pfb',name:'Press francés con barra',type:'fuerza',sets:3,reps:'10-12',weight:20,rest:90},
+      {id:'exm',name:'Extensión de tríceps sobre la cabeza con mancuerna',type:'fuerza',sets:3,reps:'10-15',weight:12.5,rest:75},
+      {id:'latmP',name:'Elevaciones laterales con mancuernas',type:'fuerza',sets:3,reps:'12-15',weight:7.5,rest:60}
+    ]},
+    casaG: {name:'Glúteo · en casa', color:'piernas', exercises:[
+      {id:'thrbG',name:'Hip thrust con barra',type:'fuerza',sets:3,reps:'12-15',weight:30,rest:90},
+      {id:'bulgG',name:'Sentadilla búlgara con mancuernas (por pierna)',type:'fuerza',sets:3,reps:'10-12',weight:10,rest:90},
+      {id:'rdlG',name:'Peso muerto rumano con barra',type:'fuerza',sets:3,reps:'10-12',weight:35,rest:90},
+      {id:'gobG',name:'Sentadilla goblet con talones elevados',type:'fuerza',sets:3,reps:'12-15',weight:12.5,rest:75},
+      {id:'gem1G',name:'Gemelo a una pierna en escalón (por pierna)',type:'fuerza',sets:4,reps:'15-20',weight:10,rest:45},
+      {id:'crinvG',name:'Crunch inverso en banco',type:'fuerza',sets:3,reps:'10-15',weight:0,rest:60}
+    ]},
     casa: {name:'Piernas · en casa', color:'piernas', exercises:[
       {id:'bulg',name:'Sentadilla búlgara con mancuernas (por pierna)',type:'fuerza',sets:4,reps:'8-10',weight:12.5,rest:120},
       {id:'thrb',name:'Hip thrust con barra',type:'fuerza',sets:3,reps:'8-12',weight:40,rest:120},
@@ -408,11 +432,14 @@ const DEFAULT = {
       {id:'rueda',name:'Rueda abdominal',type:'fuerza',sets:3,reps:'8-12',weight:0,rest:75}
     ]}
   },
-  planVersion: 16,
+  planVersion: 17,
   warmups: {
     espalda: 'General (4 min):\n2 min de remo o bici suave\nDislocaciones con banda o palo: 10\nFace pull liviano: 15\nColgado de la barra: 2 × 20 s (relajado y después hombros abajo)',
     pecho: 'General (4 min):\n2 min de remo suave\nRotación externa de hombro con banda o polea: 15 por brazo\nFlexiones lentas: 10\nAproximación en press banca:\nBarra sola × 10\n50 % del peso × 6\n75 % × 3',
     piernas: 'General (6 min):\n4 min de bici fija, subiendo el ritmo de a poco\nAbductores en máquina: 1 × 15 con la mitad del peso de trabajo\nExtensión de cuádriceps: 1 × 12 con un 40 % del peso de trabajo\nAproximación en hip thrust:\n1 × 10 con la mitad del peso',
+    espaldaC: 'General (4 min):\n2 min de saltos suaves o trote en el lugar\nDislocaciones con palo o toalla: 10\nPájaro sin peso: 15\nAproximación en remo con barra:\nBarra sola × 10\n50 % del peso × 6',
+    pechoC: 'General (4 min):\n2 min de saltos suaves o trote en el lugar\nRotación de hombros con palo o toalla: 10\nFlexiones lentas: 8\nAproximación en press con mancuernas:\nMancuernas livianas × 10',
+    casaG: 'General (5 min):\n3 min de saltos suaves o trote en el lugar\nPuente de glúteo sin peso: 15\nSentadillas sin peso: 15\nAproximación en hip thrust:\nBarra sola × 10',
     casa: 'General (6 min):\n3 min de saltos suaves o trote en el lugar\nSentadillas sin peso: 15\nPuente de glúteo sin peso: 15\nBisagra de cadera con el palo o la barra sola: 10\nAproximación en búlgara:\nSin peso × 6 por pierna',
     piernas2: 'General (8 min):\n4 min de bici fija, subiendo el ritmo de a poco\nExtensión de cuádriceps: 1 × 15 con un 40 % del peso de trabajo\nCurl femoral: 1 × 12 con un 40 % del peso de trabajo\nAproximación en hack squat:\nSin peso × 10\n50 % × 6\n75 % × 3'
   },
@@ -589,6 +616,7 @@ const FIG = {
   thrust:{s:['4,40 18,40','44,57 54,57'],c:[[9,33,4.5]],a:[['15,37 32,50 45,42 47,57','15,37 32,37 45,37 47,57']],ac:[[32,50,32,37,3.4]]},
   raises:{s:['20,40 40,40','30,40 30,57','30,18 30,38','30,38 44,40 44,57'],c:[[30,11,4.5]],a:[['26,20 23,36','26,20 10,21'],['34,20 37,36','34,20 50,21']],ac:[[23,38,8,21,3],[37,38,52,21,3]]},
   raisec:{s:['32,15 32,36','32,36 27,57','32,36 37,57','28,18 20,30','56,4 56,58'],c:[[32,9,4.5]],a:[['36,18 34,34','36,18 52,18'],['56,54 34,34','56,54 52,18']]},
+  pushup:{s:['2,58 62,58','46,58 46,44 62,44'],a:[['10,40 50,42','10,50 50,42'],['16,41 16,58','16,50 16,58']],c:[],ac:[[6,39,6,49,4]]},
   wheel:{s:['4,58 60,58','12,57 6,56'],a:[['12,57 24,36 32,36','12,57 26,48 44,46'],['26,36 32,57','40,46 52,57']],ac:[[32,54,52,54,3.6]],c:[[33,35,4.3]]},
   revcrunch:{s:['4,46 58,28','12,43 12,58','50,31 50,58','41,27 53,25'],c:[[46,20,4.3]],a:[['41,27 21,35 20,19 7,19','41,27 23,30 31,15 18,10']]},
   legraise:{s:['10,6 54,6','26,6 29,20','38,6 35,20','32,20 32,36'],c:[[32,15,4]],a:[['32,36 31,47 31,58','32,36 44,38 55,37']]},
@@ -614,7 +642,7 @@ const FIG = {
 function patternOf(ex){
   const n=(ex.name||'').toLowerCase();
   if(ex.type==='cardio') return 'rower';
-  const R=[[/rueda|ab ?wheel/,'wheel'],[/sobre la cabeza|overhead|tras nuca/,'ohext'],[/crunch inverso/,'revcrunch'],[/crunch/,'crunch'],[/elevaci[oó]n(es)? de piernas|colgad/,'legraise'],[/(gemelo|pantorr|calf).*prensa|prensa.*(gemelo|pantorr)/,'calfpress'],[/gemelo|pantorr|calf/,'calf'],[/cu[aá]driceps|extensi[oó]n de pierna/,'ext'],[/femoral|isquio/,'legcurl'],[/skull|franc[eé]s|rompecr/,'skull'],[/fondo|dips/,'dips'],[/pushdown|tr[ií]ceps|soga/,'tri'],[/dominad|jal[oó]n|pulldown/,'pull'],[/rear delt|face pull|p[aá]jaro|deltoide post/,'rdelt'],[/remo/,'row'],[/abduc/,'abd'],[/aduc/,'add'],[/hip ?thrust|puente de gl/,'thrust'],[/hiperext|lumbar|rumano|peso muerto/,'hinge'],[/hack/,'hack'],[/prensa/,'legpress'],[/sentadilla|squat|zancada/,'squat'],[/predicador|scott/,'preacher'],[/martillo|hammer/,'hammer'],[/curl|b[ií]ceps/,'curl'],[/lateral.*polea|polea.*lateral/,'raisec'],[/lateral.*sentad/,'raises'],[/lateral|elevaci|militar/,'raise'],[/inclinad/,'incline'],[/apertura|pec ?deck|fly|cruce/,'fly'],[/press|banca|pecho/,'press']];
+  const R=[[/flexiones|push ?up/,'pushup'],[/remo con (barra|mancuerna)/,'hinge'],[/rueda|ab ?wheel/,'wheel'],[/sobre la cabeza|overhead|tras nuca/,'ohext'],[/crunch inverso/,'revcrunch'],[/crunch/,'crunch'],[/elevaci[oó]n(es)? de piernas|colgad/,'legraise'],[/(gemelo|pantorr|calf).*prensa|prensa.*(gemelo|pantorr)/,'calfpress'],[/gemelo|pantorr|calf/,'calf'],[/cu[aá]driceps|extensi[oó]n de pierna/,'ext'],[/femoral|isquio/,'legcurl'],[/skull|franc[eé]s|rompecr/,'skull'],[/fondo|dips/,'dips'],[/pushdown|tr[ií]ceps|soga/,'tri'],[/dominad|jal[oó]n|pulldown/,'pull'],[/rear delt|face pull|p[aá]jaro|deltoide post/,'rdelt'],[/remo/,'row'],[/abduc/,'abd'],[/aduc/,'add'],[/hip ?thrust|puente de gl/,'thrust'],[/hiperext|lumbar|rumano|peso muerto/,'hinge'],[/hack/,'hack'],[/prensa/,'legpress'],[/sentadilla|squat|zancada/,'squat'],[/predicador|scott/,'preacher'],[/martillo|hammer/,'hammer'],[/curl|b[ií]ceps/,'curl'],[/lateral.*polea|polea.*lateral/,'raisec'],[/lateral.*sentad/,'raises'],[/lateral|elevaci|militar/,'raise'],[/inclinad/,'incline'],[/apertura|pec ?deck|fly|cruce/,'fly'],[/press|banca|pecho/,'press']];
   for(const [re,p] of R) if(re.test(n)) return p;
   return 'curl';
 }
@@ -1213,6 +1241,11 @@ document.addEventListener('change',async ev=>{
         const OLD=['General (5 min):\n3 min de bici o caminadora con inclinación\nPuente de glúteo en el piso: 15\nSentadilla sin peso: 10\nBalanceo de pierna adelante-atrás y de costado: 10 por pierna\nAproximación en hip thrust:\n1 × 10 con la mitad del peso', 'General (5 min):\n3 min de bici o caminadora con inclinación\nPuente de glúteo en el piso: 15\nSentadilla sin peso: 10\nZancadas caminando: 10\nBalanceo de pierna: 10 por pierna\nAproximación en hack squat:\nSin peso × 10\n40 % × 8\n60 % × 5\n80 % × 2–3\nHip thrust: 1 × 8 liviana antes de empezar'];
         ['piernas','piernas2'].forEach(k=>{ const r=S.plan.routines[k]; if(r&&(!r.warmup||OLD.includes(r.warmup))) r.warmup=DEFAULT.warmups[k] });
         msg='Nuevo calentamiento para los días de piernas';
+      }
+      if(v<17){ // versión en casa de todos los días
+        ['espaldaC','pechoC','casaG'].forEach(k=>{ if(!S.plan.routines[k]) S.plan.routines[k]=JSON.parse(JSON.stringify(DEFAULT.routines[k])) });
+        [['espalda','espaldaC'],['espalda2','espaldaC'],['pecho','pechoC'],['pecho2','pechoC'],['piernas','casaG']].forEach(([k,a])=>{ if(S.plan.routines[k]) S.plan.routines[k].alt=a });
+        msg='Nuevo: versión «En casa» para todos los días';
       }
       if(v<16){ // sábado en casa como alternativa
         if(!S.plan.routines.casa) S.plan.routines.casa=JSON.parse(JSON.stringify(DEFAULT.routines.casa));

@@ -90,6 +90,30 @@ const META=[
  {id:'abwheel',name:'Rueda abdominal',main:['Abdominales'],sec:['Oblicuos','Dorsal ancho','Tríceps'],lab:['Volvé','Estirá controlado'],work:{abs:1,obliques:.4,lats:.35,triceps:.2},
   cam:{yaw:72,pitch:12,dist:3.6,ty:.35,tz:.45},cue:'De rodillas sobre una toalla, manos en la rueda debajo de los hombros.',
   steps:['Abdomen apretado y la cola apenas hacia adentro, sin arquear la espalda.','Rodá hacia adelante despacio hasta donde puedas sin que la cadera se hunda.','Volvé tirando con el abdomen, no solo con los brazos.']},
+ {id:'bbrow',name:'Remo con barra inclinado',main:['Dorsal ancho','Espalda media'],sec:['Deltoide posterior','Bíceps','Espalda baja'],lab:['Tirá','Bajá controlado'],work:{lats:1,rhomb:.9,traps:.5,deltR:.5,biceps:.45,lowback:.35,forearm:.3},
+  cam:{yaw:75,pitch:8,dist:3.6,ty:.8,tz:0},cue:'Torso inclinado a unos 45°, espalda recta, rodillas apenas flexionadas y barra colgando.',
+  steps:['Agarre un poco más abierto que los hombros.','Tirá la barra hacia el ombligo llevando los codos atrás y juntando los omóplatos.','Bajá en 2 s hasta estirar los brazos, sin mover el torso.']},
+ {id:'dbrow',name:'Remo con mancuerna a un brazo',main:['Dorsal ancho'],sec:['Espalda media','Bíceps','Deltoide posterior'],lab:['Tirá','Bajá controlado'],work:{lats:1,rhomb:.7,biceps:.4,deltR:.4,forearm:.3},
+  cam:{yaw:-60,pitch:10,dist:3.4,ty:.75,tz:0},cue:'Una mano apoyada en el banco, torso casi horizontal y la mancuerna colgando del otro brazo.',
+  steps:['Dejá que el hombro baje para estirar el dorsal.','Tirá la mancuerna hacia la cadera con el codo pegado al cuerpo.','Bajá en 2 s; terminá las repeticiones y cambiá de brazo.']},
+ {id:'dbrear',name:'Pájaro con mancuernas',main:['Deltoide posterior'],sec:['Espalda media','Trapecio'],lab:['Abrí','Bajá controlado'],work:{deltR:1,rhomb:.6,traps:.4},
+  cam:{yaw:20,pitch:22,dist:3.4,ty:.85,tz:0},cue:'Torso inclinado casi paralelo al piso, mancuernas colgando con los codos apenas flexionados.',
+  steps:['Abrí los brazos hacia los costados hasta la altura de los hombros.','Pensá en llevar las mancuernas hacia afuera, no hacia atrás.','Bajá en 2 s, liviano y sin balancear el torso.']},
+ {id:'bbcurl',name:'Curl con barra',main:['Bíceps'],sec:['Braquial','Antebrazo'],lab:['Subí','Bajá controlado'],work:{biceps:1,forearm:.45},
+  cam:{yaw:62,pitch:6,dist:3.2,ty:1.05,tz:0},cue:'De pie, barra con las palmas hacia adelante al ancho de los hombros.',
+  steps:['Codos pegados al cuerpo y quietos.','Subí la barra sin balancear el torso.','Bajá en 2–3 s hasta estirar del todo los brazos.']},
+ {id:'dbbench',name:'Press banca con mancuernas',main:['Pectoral mayor'],sec:['Tríceps','Deltoide anterior'],lab:['Empujá','Bajá controlado'],work:{pec:1,triceps:.55,deltF:.55},
+  cam:{yaw:60,pitch:22,dist:3.3,ty:.7,tz:-.1},cue:'Acostado en el banco, omóplatos juntos, mancuernas a la altura del pecho.',
+  steps:['Codos a unos 45° del cuerpo.','Empujá hacia arriba y un poco hacia adentro, sin chocar las mancuernas.','Bajá en 2–3 s hasta sentir el estiramiento en el pecho.']},
+ {id:'dbfly',name:'Aperturas con mancuernas',main:['Pectoral mayor'],sec:['Deltoide anterior'],lab:['Cerrá','Abrí controlado'],work:{pec:1,deltF:.4,biceps:.15},
+  cam:{yaw:30,pitch:30,dist:3.3,ty:.7,tz:-.1},cue:'Acostado en el banco, mancuernas arriba con las palmas enfrentadas y codos apenas flexionados.',
+  steps:['Abrí los brazos en arco hasta sentir el estiramiento en el pecho.','Volvé por el mismo arco como si abrazaras un árbol.','Mantené la flexión de codos fija todo el tiempo.']},
+ {id:'pushup',name:'Flexiones con pies elevados',main:['Pectoral mayor'],sec:['Tríceps','Deltoide anterior','Core'],lab:['Empujá','Bajá controlado'],work:{pec:1,triceps:.6,deltF:.6,abs:.3},
+  cam:{yaw:80,pitch:10,dist:3.6,ty:.45,tz:0},cue:'Pies sobre el banco, manos en el piso un poco más abiertas que los hombros, cuerpo recto.',
+  steps:['Abdomen y glúteo apretados: el cuerpo no se dobla.','Bajá en 2 s hasta que el pecho casi toque el piso, codos a 45°.','Empujá hasta estirar los brazos.']},
+ {id:'dbohext',name:'Extensión de tríceps sobre la cabeza con mancuerna',main:['Tríceps (cabeza larga)'],sec:[],lab:['Estirá','Bajá controlado'],work:{triceps:1},
+  cam:{yaw:70,pitch:6,dist:3,ty:1.05,tz:0},cue:'Sentado, una mancuerna sostenida con las dos manos por el disco de arriba, sobre la cabeza.',
+  steps:['Codos apuntando hacia arriba y cerca de la cabeza.','Bajá la mancuerna detrás de la cabeza hasta estirar bien el tríceps.','Subí sin abrir los codos.']},
  {id:'revcrunch',name:'Crunch inverso en banco inclinado',main:['Abdominales (parte baja)'],sec:['Oblicuos'],lab:['Llevá las rodillas al pecho','Bajá despacio'],work:{abs:1,obliques:.45,forearm:.2},
   cam:{yaw:72,pitch:10,dist:3.6,ty:.85,tz:.0},cue:'Acostado en el banco inclinado con la cabeza arriba, agarrado del borde detrás de la cabeza.',
   steps:['Rodillas dobladas a 90°, muslos apuntando al techo.','Enrollá la pelvis: llevá las rodillas al pecho despegando la cola del banco.','Bajá en 2–3 s hasta que la cola vuelva a apoyar, sin dejar caer las piernas.']},
@@ -118,8 +142,8 @@ const META=[
 A3.list=META;
 A3.meta=id=>META.find(m=>m.id===id)||null;
 // ids de la app → animación; si no hay, se busca por nombre
-const BY_APP={fondos:'dips',dom:'pull',remov:'row',rdelt:'rdelt',lat1:'lat',lat2:'lat',latc:'latcable',lats:'latseat',pred:'preacher',mart:'hammer',banca:'bench',incl:'incline',apert:'fly',skull:'skull',push:'pushdown',remo:'rower',hack:'hack',prensa:'press',gem:'calfpress',hiper:'hyper',hiperlat:'hyperlat',hipt:'thrust',hiptL:'thrust',femsen:'legcurl',femL:'legcurl',gemL:'calfpress',prensag:'press',ext:'legext',abdm:'abd',addm:'add',elevp:'legraise',crinv:'revcrunch',bulg:'bulgarian',thrb:'bbthrust',rdl:'rdl',gobh:'goblet',gem1:'calf1',rueda:'abwheel',crunch:'cablecrunch',extoh:'ohext'};
-const BY_NAME=[[/b[uú]lgara|split squat/,'bulgarian'],[/hip ?thrust.*barra|barbell hip/,'bbthrust'],[/rumano|rdl|peso muerto/,'rdl'],[/goblet/,'goblet'],[/(gemelo|pantorr|talon|calf).*(una pierna|escal)/,'calf1'],[/rueda|ab ?wheel/,'abwheel'],[/lateral.*polea|polea.*lateral/,'latcable'],[/lateral.*sentad/,'latseat'],[/sobre la cabeza|overhead|tras nuca/,'ohext'],[/crunch inverso|reverse crunch/,'revcrunch'],[/crunch|encogimiento abdominal/,'cablecrunch'],[/elevaci[oó]n(es)? de piernas|leg raise|rodillas al pecho/,'legraise'],[/(gemelo|pantorr|calf).*prensa|prensa.*(gemelo|pantorr)/,'calfpress'],[/cu[aá]driceps|extensi[oó]n de pierna/,'legext'],[/femoral|isquio/,'legcurl'],[/skull|franc[eé]s|rompecr/,'skull'],[/fondo|dips|paralelas/,'dips'],[/pushdown|soga|tr[ií]ceps en polea/,'pushdown'],[/dominad|jal[oó]n|pulldown/,'pull'],[/rear delt|p[aá]jaro|deltoide post|face pull/,'rdelt'],[/remo.*(m[aá]quina.*cardio|cardio|ergo)/,'rower'],[/remo/,'row'],[/abduc/,'abd'],[/aduc/,'add'],[/hiperext.*lateral|lateral.*hiperext/,'hyperlat'],[/hip ?thrust|puente de gl/,'thrust'],[/hiperext|lumbar/,'hyper'],[/hack/,'hack'],[/prensa/,'press'],[/predicador|scott/,'preacher'],[/martillo|hammer/,'hammer'],[/lateral|elevaci/,'lat'],[/inclinad/,'incline'],[/apertura|pec ?deck|cruce/,'fly'],[/press.*banca|banca|bench/,'bench']];
+const BY_APP={fondos:'dips',dom:'pull',remov:'row',rdelt:'rdelt',lat1:'lat',lat2:'lat',latc:'latcable',lats:'latseat',pred:'preacher',mart:'hammer',banca:'bench',incl:'incline',apert:'fly',skull:'skull',push:'pushdown',remo:'rower',hack:'hack',prensa:'press',gem:'calfpress',hiper:'hyper',hiperlat:'hyperlat',hipt:'thrust',hiptL:'thrust',femsen:'legcurl',femL:'legcurl',gemL:'calfpress',prensag:'press',ext:'legext',abdm:'abd',addm:'add',elevp:'legraise',crinv:'revcrunch',bulg:'bulgarian',bulgG:'bulgarian',thrbG:'bbthrust',rdlG:'rdl',gobG:'goblet',gem1G:'calf1',crinvG:'revcrunch',brow:'bbrow',mrow:'dbrow',pajm:'dbrear',latm:'lat',curlb:'bbcurl',martc:'hammer',pbm:'dbbench',flex:'pushup',apm:'dbfly',pfb:'skull',exm:'dbohext',thrb:'bbthrust',rdl:'rdl',gobh:'goblet',gem1:'calf1',rueda:'abwheel',crunch:'cablecrunch',extoh:'ohext'};
+const BY_NAME=[[/remo con barra/,'bbrow'],[/remo con mancuerna|remo a un brazo/,'dbrow'],[/p[aá]jaro con mancuerna/,'dbrear'],[/curl con barra/,'bbcurl'],[/press banca con mancuerna/,'dbbench'],[/aperturas con mancuerna/,'dbfly'],[/flexiones|push ?up/,'pushup'],[/sobre la cabeza con mancuerna/,'dbohext'],[/b[uú]lgara|split squat/,'bulgarian'],[/hip ?thrust.*barra|barbell hip/,'bbthrust'],[/rumano|rdl|peso muerto/,'rdl'],[/goblet/,'goblet'],[/(gemelo|pantorr|talon|calf).*(una pierna|escal)/,'calf1'],[/rueda|ab ?wheel/,'abwheel'],[/lateral.*polea|polea.*lateral/,'latcable'],[/lateral.*sentad/,'latseat'],[/sobre la cabeza|overhead|tras nuca/,'ohext'],[/crunch inverso|reverse crunch/,'revcrunch'],[/crunch|encogimiento abdominal/,'cablecrunch'],[/elevaci[oó]n(es)? de piernas|leg raise|rodillas al pecho/,'legraise'],[/(gemelo|pantorr|calf).*prensa|prensa.*(gemelo|pantorr)/,'calfpress'],[/cu[aá]driceps|extensi[oó]n de pierna/,'legext'],[/femoral|isquio/,'legcurl'],[/skull|franc[eé]s|rompecr/,'skull'],[/fondo|dips|paralelas/,'dips'],[/pushdown|soga|tr[ií]ceps en polea/,'pushdown'],[/dominad|jal[oó]n|pulldown/,'pull'],[/rear delt|p[aá]jaro|deltoide post|face pull/,'rdelt'],[/remo.*(m[aá]quina.*cardio|cardio|ergo)/,'rower'],[/remo/,'row'],[/abduc/,'abd'],[/aduc/,'add'],[/hiperext.*lateral|lateral.*hiperext/,'hyperlat'],[/hip ?thrust|puente de gl/,'thrust'],[/hiperext|lumbar/,'hyper'],[/hack/,'hack'],[/prensa/,'press'],[/predicador|scott/,'preacher'],[/martillo|hammer/,'hammer'],[/lateral|elevaci/,'lat'],[/inclinad/,'incline'],[/apertura|pec ?deck|cruce/,'fly'],[/press.*banca|banca|bench/,'bench']];
 A3.match=ex=>{
   if(!ex) return null;
   if(ex.type==='cardio' && /remo/i.test(ex.name||'')) return 'rower';
@@ -765,12 +789,70 @@ abwheel:{
  build(){B.box([.4,.02,.24],V(0,.01,.02),'pad'); B.dyn('wh',()=>B.mkCyl(.09,'pad')); B.dyn('ax',()=>B.mkCyl(.014,'metal')); ['gL','gR'].forEach(k=>B.dyn(k,()=>B.mkCyl(.02,'pad')))},
  pose(p){const q=smooth(0,1,p), ph=rad(lerp(54,14,q));
    const kn=[1,-1].map(s=>V(s*.1,.075,0)), hipM=V(0,.075+LEN.th*Math.cos(ph),LEN.th*Math.sin(ph));
-   const shy=lerp(.42,.64,q), Pp=at(hipM,Y,.04), al=Math.asin(clamp((shy-Pp.y)/DIM.sh.u,-.95,.95)), U=V(0,Math.sin(al),Math.cos(al)), F=V(0,-Math.cos(al),Math.sin(al));
+   const shy=lerp(.42,.64,q), Pp=at(hipM,Y,.04), al=Math.asin(Math.max(-.95,Math.min(.95,(shy-Pp.y)/DIM.sh.u))), U=V(0,Math.sin(al),Math.cos(al)), F=V(0,-Math.cos(al),Math.sin(al));
    const f=frame(at(hipM,U,.04),U,F), sc=mid(f.sL,f.sR), dy=sc.y-.09, R=.95*LEN.R, wz=sc.z+Math.sqrt(Math.max(0,R*R-dy*dy));
    const legs=[1,-1].map((s,i)=>({h:f.hip(s),k:kn[i],a:V(s*.1,.07,-.44)}));
    const arms=[1,-1].map(s=>arm(f,s,V(s*.13,.09,wz),V(s*.3,1,.1)));
    return {f,legs,arms,wz,gtype:'pro',toes:[1,-1].map(s=>V(s*.1,.03,-.56)),tips:[1,-1].map(s=>V(s*.1,.015,-.61))}},
- dyn(J,D){const c=V(0,.09,J.wz); B.seg(D.wh,at(c,X,-.04),at(c,X,.04)); B.seg(D.ax,at(c,X,-.2),at(c,X,.2)); B.seg(D.gL,at(c,X,.06),at(c,X,.18)); B.seg(D.gR,at(c,X,-.18),at(c,X,-.06))}}
+ dyn(J,D){const c=V(0,.09,J.wz); B.seg(D.wh,at(c,X,-.04),at(c,X,.04)); B.seg(D.ax,at(c,X,-.2),at(c,X,.2)); B.seg(D.gL,at(c,X,.06),at(c,X,.18)); B.seg(D.gR,at(c,X,-.18),at(c,X,-.06))}},
+bbrow:{
+ build(){P.rdl.build()},
+ pose(p){const q=smooth(0,1,p), [U,F]=tilt(lerp(50,47,q)), f=frame(V(0,.905,-.24),U,F);
+   const legs=[1,-1].map(s=>leg(f,s,V(s*.11,.085,.0),V(s*.05,0,1)));
+   const tops=[1,-1].map(s=>f.at(s*.23,.1,.2)), hangs=[1,-1].map(s=>at(f.sh(s),V(0,-1,-.05).normalize(),.96*LEN.R));
+   const tg=[0,1].map(i=>mid(hangs[i],tops[i],q)); const arms=[1,-1].map((s,i)=>arm(f,s,at(tg[i],X,s*.03),at(V(0,0,0),f.U,-.6,f.F,-.7,f.L,s*.3)));
+   return {f,legs,arms,bar:mid(tg[0],tg[1]),gtype:'pro'}},
+ dyn(J,D){P.rdl.dyn(J,D)}},
+dbrow:{
+ build(){const J=P.dbrow.pose(0), h=at(J.f.sL,V(0,-1,0),.95*LEN.R); B.box([.34,h.y-.04,.42],V(h.x+.03,(h.y-.04)/2,h.z+.06),'pad'); dumbbells(['hR','aR','bR'])},
+ pose(p){const q=smooth(0,1,p), [U,F]=tilt(76), f=frame(V(-.03,.86,-.22),U,F);
+   const legs=[leg(f,1,V(.15,.085,-.13),V(.1,0,1)),leg(f,-1,V(-.17,.085,-.42),V(-.05,0,1))];
+   const sup=at(f.sL,V(0,-1,0),.95*LEN.R), hang=at(f.sR,V(0,-1,-.03).normalize(),.96*LEN.R), top=f.at(-.2,.06,.2);
+   const arms=[arm(f,1,sup,V(.4,0,-1)),arm(f,-1,mid(hang,top,q),at(V(0,0,0),f.U,-.7,f.F,-.6,f.L,-.2))];
+   return {f,legs,arms,gtype:'pro'}},
+ dyn(J,D){const a=J.arms[1]; placeDumbbell(D,'R',B.grip(a),V(0,0,1))}},
+dbrear:{
+ build(){dumbbells(['hL','hR','aL','bL','aR','bR'])},
+ pose(p){const q=smooth(0,1,p), [U,F]=tilt(68), f=frame(V(0,.89,-.25),U,F), th=rad(lerp(8,80,q));
+   const legs=[1,-1].map(s=>leg(f,s,V(s*.12,.085,.0),V(s*.08,0,1)));
+   const arms=[1,-1].map(s=>arm(f,s,at(f.sh(s),V(s*Math.sin(th),-Math.cos(th),.06).normalize(),.92*LEN.R),V(s,.5,-.3)));
+   return {f,legs,arms}},
+ dyn(J,D){J.arms.forEach((a,i)=>placeDumbbell(D,i?'R':'L',B.grip(a),a.kax||V(0,0,1)))}},
+bbcurl:{
+ build(){mkBarbell(.11)},
+ pose(p){const f=frame(V(0,.958,0),Y,V(0,0,1)), th=rad(lerp(4,118,p));
+   const arms=[1,-1].map(s=>{const sh=f.sh(s), e=at(sh,V(s*.1,-1,.02+.06*p).normalize(),LEN.ua), d=V(s*.06,-Math.cos(th),Math.sin(th)).normalize(); return {s:sh,e,w:at(e,d,LEN.fa),bd:V(0,Math.sin(th),Math.cos(th))}});
+   return {f,arms,legs:standLegs(f)}},
+ dyn(J,D){barbell(D,mid(B.grip(J.arms[0]),B.grip(J.arms[1])),.62)}},
+dbbench:{
+ build(){flatBench(); dumbbells(['hL','hR','aL','bL','aR','bR'])},
+ pose(p){const f=LYING();
+   const arms=[1,-1].map(s=>{const sh=f.sh(s), ed=at(V(0,0,0),f.L,s*.74,f.F,-.5,f.U,-.3).normalize(), E=at(sh,ed,LEN.ua), bot=at(E,f.F,LEN.fa+LEN.go),
+       top=at(sh,at(V(0,0,0),f.F,1,f.L,-s*.06,f.U,-.08).normalize(),.97*LEN.R);
+     return arm(f,s,mid(bot,top,p),at(ed,f.F,-.2))});
+   return {f,arms,legs:lyingLegs(f)}},
+ dyn(J,D){J.arms.forEach((a,i)=>placeDumbbell(D,i?'R':'L',B.grip(a),a.kax||X))}},
+dbfly:{
+ build(){flatBench(); dumbbells(['hL','hR','aL','bL','aR','bR'])},
+ pose(p){const f=LYING(), th=rad(lerp(12,84,smooth(0,1,p)));
+   const arms=[1,-1].map(s=>arm(f,s,at(f.sh(s),at(V(0,0,0),f.F,Math.sin(th),f.L,s*Math.cos(th),f.U,-.1).normalize(),.92*LEN.R),at(V(0,0,0),f.L,s*.5,f.F,-.7,f.U,-.4)));
+   return {f,arms,legs:lyingLegs(f)}},
+ dyn(J,D){J.arms.forEach((a,i)=>placeDumbbell(D,i?'R':'L',B.grip(a),a.kax||V(0,0,1)))}},
+pushup:{
+ A:V(0,.56,-.75),
+ build(){B.box([.36,.43,.42],V(0,.215,-.86),'pad')},
+ pose(p){const A=P.pushup.A, Lb=LEN.th+LEN.sh+.04+DIM.sh.u, sy=lerp(.2,.6,smooth(0,1,p)), b=Math.asin(Math.max(-.9,Math.min(.9,(sy-A.y)/Lb)));
+   const U=V(0,Math.sin(b),Math.cos(b)), F=V(0,-Math.cos(b),Math.sin(b)), f=frame(at(A,U,LEN.th+LEN.sh+.04),U,F);
+   const bb=Math.asin(Math.max(-.9,Math.min(.9,(.2-A.y)/Lb))), zH=A.z+Lb*Math.cos(bb)+.02;
+   const legs=[1,-1].map(s=>{const h=f.hip(s), a=at(h,U,-(LEN.th+LEN.sh)+.004); return {h,k:at(h,U,-LEN.th,F,.01),a}});
+   const arms=[1,-1].map(s=>arm(f,s,V(s*.26,.05,zH),at(V(0,0,0),f.L,s*.5,f.U,-.6,f.F,-.6)));
+   return {f,legs,arms,gtype:'pro',toes:legs.map(l=>at(l.a,F,.1,U,-.03)),tips:legs.map(l=>at(l.a,F,.14,U,-.04))}}},
+dbohext:{
+ build(){B.box([.36,.07,.42],V(0,.44,.02),'pad'); B.cyl(V(0,0,0),V(0,.41,0),.035,'metal'); B.box([.55,.04,.7],V(0,.025,0),'pad'); dumbbells(['hG','aG','bG'])},
+ pose(p){const f=frame(V(0,.552,-.012),Y,V(0,0,1)), ph=rad(lerp(-142,-6,smooth(0,1,p)));
+   const arms=[1,-1].map(s=>{const sh=f.sh(s), e=at(sh,V(-s*.22,1,.12).normalize(),LEN.ua), d=V(-s*.16,Math.cos(ph),Math.sin(ph)*.9).normalize(); return {s:sh,e,w:at(e,d,LEN.fa),bd:V(0,-Math.sin(ph),Math.cos(ph))}});
+   return {f,arms,legs:seatedLegs(f),k:p}},
+ dyn(J,D){const g=mid(B.grip(J.arms[0]),B.grip(J.arms[1])); placeDumbbell(D,'G',at(g,Y,-.1,V(0,0,1),-.06*(1-J.k)),Y)}}
 };
 
 // ----- ritmo y vida de cada ejercicio: tempo [subida, pausa arriba, bajada, pausa abajo] en segundos -----
@@ -804,6 +886,14 @@ const LIFE={
  ohext:{tempo:[.9,.5,2,.4],life:p=>({sp:{f:lerp(0,-4,p)},head:{p:lerp(10,4,p)},scap:{e:lerp(8,12,p)},stab:.6,sway:.3})},
  legcurl:{tempo:[1,.5,2,.4],life:p=>({sp:{f:lerp(0,3,p)},head:{p:4},stab:.8,sway:.15})},
  legext:{tempo:[1,.9,2,.4],life:p=>({sp:{f:lerp(0,-2,p)},stab:.8,sway:.15})},
+ bbrow:{tempo:[1,.5,2,.3],life:p=>({head:{p:-8},scap:{e:0,p:lerp(4,-10,p)},stab:.6,sway:0})},
+ dbrow:{tempo:[1,.5,2,.3],life:p=>({head:{p:-10},stab:.6,sway:0})},
+ dbrear:{tempo:[1,.5,2,.3],life:p=>({head:{p:-12},stab:.6,sway:0})},
+ bbcurl:{tempo:[1,.4,2.4,.3],life:p=>({stab:.8,sway:.1})},
+ dbbench:{tempo:[1,.3,2.4,.4],life:p=>({head:{p:0},sway:0})},
+ dbfly:{tempo:[1.1,.4,2.4,.4],life:p=>({head:{p:0},sway:0})},
+ pushup:{tempo:[1,.3,2,.3],life:p=>({head:{p:-14},sway:0})},
+ dbohext:{tempo:[1,.4,2.4,.4],life:p=>({head:{p:6},sway:0})},
  bulgarian:{tempo:[1.1,.2,2.2,.4],life:p=>({head:{p:6},stab:.8,sway:.2})},
  bbthrust:{tempo:[1,.9,1.8,.3],life:p=>({sp:{f:lerp(4,-1,p)},head:{p:lerp(18,30,p)},scap:{e:0,p:-3},sway:0})},
  rdl:{tempo:[1.2,.4,2.4,.4],life:p=>({head:{p:lerp(-10,2,p)},scap:{e:-2,p:2},stab:.6,sway:0})},
