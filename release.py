@@ -16,3 +16,15 @@ for f, pat, rep in [('sw.js', r"const VERSION='[^']*';", f"const VERSION='{ver}'
     assert s != s2 or ver == cur, f'no se encontró la versión en {f}'
     open(f, 'w').write(s2)
 print(cur, '->', ver)
+
+# versión para compartir: copia la app en libre/ (arranca sin rutinas y guarda sus datos aparte)
+import shutil, os
+L = 'libre'
+if os.path.isdir(L): shutil.rmtree(L)
+os.makedirs(L)
+for d in ['lib', 'icons']: shutil.copytree(d, os.path.join(L, d))
+for f in ['anim3d.js', 'sw.js', 'male.glb', 'manifest.webmanifest']: shutil.copy(f, L)
+s = open('index.html').read(); s2 = s.replace('window.__PWA=true;', 'window.__PWA=true;window.__FREE=true;', 1)
+assert s != s2, 'no se encontró window.__PWA en index.html'
+open(os.path.join(L, 'index.html'), 'w').write(s2)
+print('libre/ actualizada')

@@ -14,7 +14,7 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}
 .upd{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:30;display:flex;align-items:center;gap:12px;background:var(--fg);color:var(--bg);padding:8px 8px 8px 16px;border-radius:999px;font:700 .9rem var(--font);box-shadow:0 8px 24px rgba(0,0,0,.3);white-space:nowrap}
 .upd button{font:800 .85rem var(--font);border:0;border-radius:999px;padding:8px 14px;background:var(--rojo,var(--accent));color:#fff;cursor:pointer}</style>
-<script>window.__PWA=true;window.__APP_VERSION="2026.11.27-1";</script>
+<script>window.__PWA=true;window.__APP_VERSION="2026.12.02-1";</script>
 </head>
 <body>
 <div id="upd" class="upd" hidden>Hay una versión nueva <button type="button">Actualizar</button></div>
@@ -447,6 +447,8 @@ const DEFAULT = {
 };
 Object.entries(DEFAULT.routines).forEach(([k,r])=>{ r.warmup=DEFAULT.warmups[{espalda2:'espalda',pecho2:'pecho'}[k]||k] });
 
+// versión para compartir (carpeta libre/): arranca sin rutinas, guarda aparte y no recibe los cambios de rutina
+const FREE=!!window.__FREE, KP=FREE?'crl_':'cr_';
 const S = {tab:'hoy', plan:null, sessions:[], pick:null, workout:null, timer:null, editKey:'espalda', editDraft:null, progEx:null, store:null, confirmDel:null, openSess:null, confirmFinish:false};
 
 // ---------- storage ----------
@@ -475,11 +477,11 @@ async function makeStore(){
     };
   }
   return {cloud:false,
-    async loadPlan(){return LS.get('cr_plan')},
-    async savePlan(p){LS.set('cr_plan',p)},
-    async loadSessions(){return (LS.get('cr_sessions')||[]).sort((a,b)=>b.date.localeCompare(a.date))},
-    async addSession(x){const a=LS.get('cr_sessions')||[]; a.push(x); LS.set('cr_sessions',a)},
-    async delSession(id){LS.set('cr_sessions',(LS.get('cr_sessions')||[]).filter(s=>s.id!==id))}
+    async loadPlan(){return LS.get(KP+'plan')},
+    async savePlan(p){LS.set(KP+'plan',p)},
+    async loadSessions(){return (LS.get(KP+'sessions')||[]).sort((a,b)=>b.date.localeCompare(a.date))},
+    async addSession(x){const a=LS.get(KP+'sessions')||[]; a.push(x); LS.set(KP+'sessions',a)},
+    async delSession(id){LS.set(KP+'sessions',(LS.get(KP+'sessions')||[]).filter(s=>s.id!==id))}
   };
 }
 
@@ -538,7 +540,7 @@ function startWorkout(key){
   saveDraft(); render(); startClock();
   if(S.plan.bandRemind!==false) try{NATIVE&&NATIVE.version()>=8&&NATIVE.remind('Arrancá «Weight machines»','Entrenamiento: '+r.name)}catch(e){}
 }
-function saveDraft(){ if(S.workout) LS.set('cr_draft',S.workout); else LS.del('cr_draft') }
+function saveDraft(){ if(S.workout) LS.set(KP+'draft',S.workout); else LS.del(KP+'draft') }
 async function finishWorkout(){
   const w=S.workout; const now=Date.now();
   if(S.plan.bandRemind!==false) try{NATIVE&&NATIVE.version()>=8&&NATIVE.remind('Terminá «Weight machines»','Guardá el ejercicio en la pulsera')}catch(e){}
@@ -688,6 +690,7 @@ function viewHoy(){
   h+=`<div class="week" role="group" aria-label="Elegir día">${cells}</div>`;
   { const ns=nativeStatus(); if(ns&&ns.old) h+=`<a class="confirm" style="text-align:left;text-decoration:none;color:var(--fg);border:1.5px solid var(--azul);background:var(--accent-soft)" href="${APK_URL}"><span style="flex:1"><b style="color:var(--azul)">Hay una app de Android nueva.</b> Tocá para bajarla e instalala encima; no se borra nada.</span></a>` }
   { const pb=notifProblem(nativeStatus()); if(pb) h+=`<button class="confirm" style="text-align:left;border:1.5px solid var(--rojo);background:var(--rojo-soft)" data-act="tab-rut"><span style="flex:1"><b style="color:var(--rojo)">${pb}.</b> El descanso no te va a avisar con la pantalla apagada. Tocá para arreglarlo.</span></button>` }
+  if(!key&&!keys.length) return h+`<div class="empty">Todavía no armaste tu rutina.<br><button class="btn primary" style="margin-top:12px" data-act="go-rut">Crear mi rutina</button></div>`;
   if(!key) return h+`<div class="empty">Hoy no tenés rutina programada.<br>Elegí una arriba si querés entrenar igual.</div>`+cloudNote();
   const r=S.plan.routines[key], c=colorOf(key);
   if(altK) h+=`<div class="seg2" role="radiogroup" aria-label="Dónde entrenás"><button role="radio" aria-checked="${!S.home}" data-act="home" data-v="0">Gimnasio</button><button role="radio" aria-checked="${!!S.home}" data-act="home" data-v="1">En casa</button></div>`;
@@ -812,18 +815,24 @@ function chart(exId,ids){ ids=ids||[exId];
 }
 
 // ejercicios que ya existen en tus rutinas (sin repetir) para agregarlos con un toque
+const CAT=[['cat:espalda','Espalda y bíceps','espalda',['espalda','espalda2']],['cat:pecho','Pecho, hombro y tríceps','pecho',['pecho','pecho2']],['cat:piernas','Piernas y glúteo','piernas',['piernas','piernas2']],['cat:casa','En casa · mancuernas y barra','piernas',['espaldaC','pechoC','casaG','casa']]];
+const groupName=k=>{const c=CAT.find(x=>x[0]===k); return c?c[1]:(S.plan.routines[k]||{}).name||''};
+const groupColor=k=>{const c=CAT.find(x=>x[0]===k); return c?COLORS[c[2]]:colorOf(k)};
 function pickList(){ const seen=new Set(), out=[]; const nk=n=>String(n||'').trim().toLowerCase();
   const inDraft=new Set((S.editDraft?S.editDraft.exercises:[]).map(e=>nk(e.name)));
   Object.entries(S.plan.routines).forEach(([k,r])=>r.exercises.forEach(e=>{const n=nk(e.name); if(seen.has(n)||inDraft.has(n)) return; seen.add(n); out.push({...e,from:k})}));
+  if(FREE) CAT.forEach(([ck,,,ks])=>ks.forEach(k=>DEFAULT.routines[k].exercises.forEach(e=>{const n=nk(e.name); if(seen.has(n)||inDraft.has(n)) return; seen.add(n); out.push({...e,weight:0,from:ck})})));
   return out }
 function viewRut(){
   const first=k=>{const ds=[1,2,3,4,5,6,0].map((d,i)=>S.plan.schedule[d]===k?i:9); return Math.min(...ds)};
   const keys=Object.keys(S.plan.routines).sort((a,b)=>first(a)-first(b));
+  if(FREE&&!keys.length) return `<header><div class="over">Tu plan</div><h1>Rutinas</h1></header><div class="empty">Armá tu primera rutina: le ponés nombre, agregás ejercicios y después elegís qué días la hacés.<br><button class="btn primary" style="margin-top:12px" data-act="rnew">${IC.plus} Nueva rutina</button></div>`+backupSection();
+  if(!S.plan.routines[S.editKey]){ S.editKey=keys[0]; S.editDraft=null }
   if(!S.editDraft) S.editDraft=JSON.parse(JSON.stringify(S.plan.routines[S.editKey]));
   const d=S.editDraft;
   let h=`<header><div class="over">Tu plan</div><h1>Rutinas</h1></header>`;
   h+=`<div class="week rsel" role="group" aria-label="Elegir rutina">${keys.map(k=>{const r=S.plan.routines[k]; const days=[1,2,3,4,5,6,0].filter(d=>S.plan.schedule[d]===k).map(d=>DAYNAMES[d].slice(0,3)).join(' · ');
-    return `<button data-act="ekey" data-k="${k}" aria-pressed="${k===S.editKey}"><span class="wd">${days||'Sin día'}</span><span class="dn">${esc(shortName(k))}</span><span class="rn">${r.exercises.length} ejercicio${r.exercises.length===1?'':'s'}</span></button>`}).join('')}</div>`;
+    return `<button data-act="ekey" data-k="${k}" aria-pressed="${k===S.editKey}"><span class="wd">${days||'Sin día'}</span><span class="dn">${esc(shortName(k))}</span><span class="rn">${r.exercises.length} ejercicio${r.exercises.length===1?'':'s'}</span></button>`}).join('')}${FREE?`<button data-act="rnew" aria-label="Nueva rutina"><span class="wd">&nbsp;</span><span class="dn">${IC.plus}</span><span class="rn">Nueva</span></button>`:''}</div>`;
   h+=`<div class="field"><label for="rname">Nombre de la rutina</label><input id="rname" data-ef="rname" value="${esc(d.name)}"></div>`;
   h+=`<div class="field"><label for="rwarm">Calentamiento (un paso por línea; terminá una línea en «:» para hacerla título)</label><textarea id="rwarm" data-ef="warmup" rows="7">${esc(d.warmup||'')}</textarea></div>`;
   h+=`<section class="section"><div class="section-h"><h2>Ejercicios</h2><span>${d.exercises.length}</span></div>`+d.exercises.map((e,i)=>`<div class="ed">
@@ -841,9 +850,10 @@ function viewRut(){
   </div>`).join('')+(S.addOpen?`<div class="card pick"><div class="section-h" style="padding:0"><h2>Agregar ejercicio</h2><button class="btn sm text" data-act="addex">Cerrar</button></div>
     <button class="row" data-act="addnew"><div class="tile" style="background:var(--rojo);color:#fff">${IC.plus}</div><div class="row-main"><div class="row-title">Ejercicio nuevo</div><div class="row-sub">Escribís el nombre vos</div></div></button>
     ${(()=>{const L=pickList(); if(!L.length) return ''; const by={}; L.forEach(e=>(by[e.from]=by[e.from]||[]).push(e));
-      return Object.entries(by).map(([k,es])=>`<div class="over" style="padding:6px 4px 0">De ${esc(S.plan.routines[k].name)}</div><div class="group">${es.map(e=>`<button class="row" data-act="addpick" data-id="${esc(e.id)}"><div class="ftile" style="${tileStyle(colorOf(k))}">${fig(e,colorOf(k))}</div><div class="row-main"><div class="row-title">${esc(e.name)}</div><div class="row-sub">${e.type==='cardio'?`Cardio · ${esc(e.reps)} min`:`${e.sets} × ${esc(e.reps)}${e.weight?` · ${fmtKg(e.weight)} kg`:''}`}</div></div><span class="chev">${IC.plus}</span></button>`).join('')}</div>`).join('')})()}
+      return Object.entries(by).map(([k,es])=>`<div class="over" style="padding:6px 4px 0">${k.startsWith('cat:')?'':'De '}${esc(groupName(k))}</div><div class="group">${es.map(e=>`<button class="row" data-act="addpick" data-id="${esc(e.id)}"><div class="ftile" style="${tileStyle(groupColor(k))}">${fig(e,groupColor(k))}</div><div class="row-main"><div class="row-title">${esc(e.name)}</div><div class="row-sub">${e.type==='cardio'?`Cardio · ${esc(e.reps)} min`:`${e.sets} × ${esc(e.reps)}${e.weight?` · ${fmtKg(e.weight)} kg`:''}`}</div></div><span class="chev">${IC.plus}</span></button>`).join('')}</div>`).join('')})()}
   </div>`:`<button class="btn" data-act="addex">${IC.plus} Agregar ejercicio</button>`)+`</section>`;
   h+=`<div style="display:flex;gap:8px"><button class="btn primary" style="flex:1" data-act="esave">Guardar cambios</button><button class="btn" data-act="ereset">Descartar</button></div>`;
+  if(FREE) h+=S.confirmRdel?`<div class="confirm"><span style="flex:1">¿Borrar la rutina «${esc(d.name)}»? Tus entrenamientos ya registrados no se borran.</span><button class="btn sm danger" data-act="rdel2">Borrar</button><button class="btn sm" data-act="rdelno">Cancelar</button></div>`:`<button class="btn sm text danger" style="align-self:flex-start;padding:0" data-act="rdel">Borrar esta rutina</button>`;
   h+=`<section class="section"><div class="section-h"><h2>Semana</h2></div><div class="group sched">${[1,2,3,4,5,6,0].map(dw=>`<div class="row"><label class="row-main row-title" for="sch-${dw}">${DAYNAMES[dw]}</label><select id="sch-${dw}" data-act="sched" data-d="${dw}"><option value="">Descanso</option>${keys.map(k=>`<option value="${k}" ${S.plan.schedule[dw]===k?'selected':''}>${esc(S.plan.routines[k].name)}</option>`).join('')}</select></div>`).join('')}</div></section>`;
   h+=avisosSection();
   h+=hcSection();
@@ -998,7 +1008,7 @@ function avisosSection(){ const st=nativeStatus(); if(!st) return '';
 function backupSection(){
   let h=`<section class="section"><div class="section-h"><h2>Respaldo</h2><span>${S.sessions.length} sesiones</span></div><div class="card" style="gap:12px">`;
   h+=IS_PWA
-    ? `<p class="muted" style="margin:0;font-size:.88rem">Tus datos se guardan en este celular. Descargá un respaldo de vez en cuando por si cambiás de teléfono o borrás los datos de Chrome.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="bk-export">Descargar respaldo</button><button class="btn" data-act="bk-copy">Copiar</button><button class="btn" data-act="bk-import">Importar</button></div>`
+    ? `<p class="muted" style="margin:0;font-size:.88rem">Tus datos se guardan en este celular. Descargá un respaldo de vez en cuando por si cambiás de teléfono o borrás los datos ${FREE?'del navegador':'de Chrome'}.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="bk-export">Descargar respaldo</button><button class="btn" data-act="bk-copy">Copiar</button><button class="btn" data-act="bk-import">Importar</button></div>`
     : `<p class="muted" style="margin:0;font-size:.88rem">Para pasar tus rutinas y entrenamientos a la app instalada, copiá el respaldo y pegalo en la app nueva, en Rutinas → Respaldo → Importar.</p><button class="btn primary" data-act="bk-copy">Copiar respaldo</button>`;
   if(S.bkText!=null) h+=`<div class="field"><label for="bk-out">Respaldo (seleccioná y copiá)</label><textarea id="bk-out" rows="4" readonly style="font:12px ui-monospace,monospace;border:0;border-radius:10px;background:var(--surface-2);color:var(--fg);padding:10px">${esc(S.bkText)}</textarea></div>`;
   if(S.bkImport) h+=`<div class="field"><label for="bk-text">Pegá el respaldo o elegí el archivo</label><textarea id="bk-text" rows="4" style="font:12px ui-monospace,monospace;border:0;border-radius:10px;background:var(--surface-2);color:var(--fg);padding:10px"></textarea><input type="file" id="bk-file" accept=".json,application/json,text/plain" style="font-size:.85rem;color:var(--fg-2)"></div><div style="display:flex;gap:8px"><button class="btn primary" data-act="bk-do">Importar</button><button class="btn" data-act="bk-cancel">Cancelar</button></div>`;
@@ -1126,7 +1136,16 @@ document.addEventListener('click',async ev=>{
     case 'del': S.confirmDel=t.dataset.id; render(); break;
     case 'delno': S.confirmDel=null; render(); break;
     case 'del2': try{await S.store.delSession(t.dataset.id); S.sessions=S.sessions.filter(s=>s.id!==t.dataset.id); toast('Sesión borrada')}catch(e){toast('No se pudo borrar. Probá de nuevo.')} S.confirmDel=null; render(); break;
-    case 'ekey': S.editKey=t.dataset.k; S.editDraft=null; S.addOpen=false; render(); break;
+    case 'ekey': S.editKey=t.dataset.k; S.editDraft=null; S.addOpen=false; S.confirmRdel=false; render(); break;
+    case 'go-rut': S.tab='rut'; render(); window.scrollTo(0,0); break;
+    case 'rnew': { const used=Object.keys(S.plan.routines), cols=Object.keys(COLORS); let n=used.length+1; while(used.some(k=>S.plan.routines[k].name==='Rutina '+n)) n++;
+      const k=uid('r'); S.plan.routines[k]={name:'Rutina '+n,color:cols[used.length%cols.length],exercises:[],warmup:''};
+      try{await S.store.savePlan(S.plan)}catch(e){} S.editKey=k; S.editDraft=null; S.addOpen=true; S.confirmRdel=false; render();
+      setTimeout(()=>{const el=document.getElementById('rname'); if(el){el.focus(); el.select()}},50); break }
+    case 'rdel': S.confirmRdel=true; render(); break;
+    case 'rdelno': S.confirmRdel=false; render(); break;
+    case 'rdel2': { const k=S.editKey; delete S.plan.routines[k]; Object.keys(S.plan.schedule).forEach(d=>{if(S.plan.schedule[d]===k) delete S.plan.schedule[d]});
+      try{await S.store.savePlan(S.plan)}catch(e){} S.editKey=Object.keys(S.plan.routines)[0]||null; S.editDraft=null; S.confirmRdel=false; render(); toast('Rutina borrada'); break }
     case 'up': case 'down': {const ex=S.editDraft.exercises, j=a==='up'?i-1:i+1; [ex[i],ex[j]]=[ex[j],ex[i]]; render(); break}
     case 'rmex': S.editDraft.exercises.splice(i,1); render(); break;
     case 'tab-rut': S.tab='rut'; render(); setTimeout(()=>{const e=[...document.querySelectorAll('h2')].find(x=>x.textContent==='Aviso de descanso'); if(e) e.scrollIntoView({block:'center'})},50); break;
@@ -1167,12 +1186,14 @@ document.addEventListener('change',async ev=>{
 
 // ---------- boot ----------
 (async()=>{
-  S.plan=JSON.parse(JSON.stringify(DEFAULT));
-  S.store={cloud:null}; S.workout=LS.get('cr_draft'); render();
+  S.plan=FREE?{routines:{},schedule:{},planVersion:DEFAULT.planVersion,notes:{}}:JSON.parse(JSON.stringify(DEFAULT));
+  if(FREE) S.editKey=null;
+  S.store={cloud:null}; S.workout=LS.get(KP+'draft'); render();
   S.store=await makeStore(); S.store.ready=true;
   try{
     const p=await S.store.loadPlan();
-    if(p){
+    if(p&&FREE){ S.plan=p; S.plan.routines=S.plan.routines||{}; S.plan.schedule=S.plan.schedule||{}; S.editKey=Object.keys(S.plan.routines)[0]||null }
+    else if(p){
       S.plan=p;
       const v=p.planVersion||1; let msg='';
       if(v<2){ S.plan.routines.piernas=JSON.parse(JSON.stringify(DEFAULT.routines.piernas)); msg='Rutina de piernas actualizada' }
