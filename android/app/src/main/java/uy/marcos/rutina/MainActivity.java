@@ -29,6 +29,8 @@ public class MainActivity extends Activity {
     private WebView web;
     private ValueCallback<Uri[]> fileCb;
     private Health health;
+    private Music music;
+    private boolean musicWanted = false;
 
     /** Manda una respuesta de Health Connect a la página. */
     void hcReply(final String id, final String json) {
@@ -44,6 +46,7 @@ public class MainActivity extends Activity {
         super.onCreate(state);
         Notif.channel(this);
         health = new Health(this, this::hcReply);
+        music = new Music(this, json -> runOnUiThread(() -> { if (web != null) web.evaluateJavascript("window.__music&&window.__music(" + json + ")", null); }));
         web = new WebView(this);
         web.setBackgroundColor(0xFFF4F6FA);
         if (Build.VERSION.SDK_INT >= 35) {
@@ -125,6 +128,18 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        if (musicWanted) music.start(); // al volver de habilitar el permiso o de la app de música
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        music.stop();
+    }
+
+    @Override
     protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         web.saveState(out);
@@ -163,7 +178,7 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public int version() { return 8; }
+        public int version() { return 9; }
 
         @JavascriptInterface
         public void remind(String title, String text) { Notif.remind(MainActivity.this, title, text); }
@@ -174,6 +189,34 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public String wearMode() { return RestService.wearMode(MainActivity.this); }
+
+        // ---------- música integrada (YT Music, Spotify…) ----------
+        @JavascriptInterface
+        public boolean musicGranted() { return music.granted(); }
+
+        @JavascriptInterface
+        public void musicGrant() { musicWanted = true; runOnUiThread(() -> music.grant(MainActivity.this)); }
+
+        /** La página quiere ver la música (pantalla de entrenamiento abierta). */
+        @JavascriptInterface
+        public void musicStart() { musicWanted = true; runOnUiThread(() -> music.start()); }
+
+        @JavascriptInterface
+        public void musicStop() { musicWanted = false; runOnUiThread(() -> music.stop()); }
+
+        /** "toggle", "next" o "prev". */
+        @JavascriptInterface
+        public void musicCmd(String c) { music.cmd(c == null ? "" : c); }
+
+        @JavascriptInterface
+        public void musicOpen(String pkg) { runOnUiThread(() -> music.open(MainActivity.this, pkg)); }
+
+        /** Bajar la música mientras suena el pitido de fin de descanso. */
+        @JavascriptInterface
+        public void setDuck(boolean on) { getSharedPreferences("rutina", MODE_PRIVATE).edit().putBoolean("duck", on).apply(); }
+
+        @JavascriptInterface
+        public boolean duck() { return getSharedPreferences("rutina", MODE_PRIVATE).getBoolean("duck", true); }
 
         // ---------- Samsung Health / Health Connect ----------
         @JavascriptInterface

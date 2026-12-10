@@ -104,17 +104,34 @@ final class Notif {
         lastFire = now;
         RestService.end = 0;
         show(c);
-        beep();
+        beep(c);
     }
 
-    /** Tres pitidos por el canal de la música: suenan aunque el celular esté en vibrar y no le bajan el volumen a lo que estés escuchando. */
-    static void beep() {
+    /**
+     * Tres pitidos por el canal de la música: suenan aunque el celular esté en vibrar.
+     * Si está activado "bajar la música", la música que estés escuchando baja el volumen mientras suenan y después vuelve.
+     */
+    static void beep(Context c) {
+        final android.os.Handler h = new android.os.Handler(android.os.Looper.getMainLooper());
+        Runnable release = null;
+        if (c.getSharedPreferences("rutina", Context.MODE_PRIVATE).getBoolean("duck", true) && Build.VERSION.SDK_INT >= 26) {
+            try {
+                final android.media.AudioManager am = c.getSystemService(android.media.AudioManager.class);
+                final android.media.AudioFocusRequest fr = new android.media.AudioFocusRequest.Builder(android.media.AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+                        .setAudioAttributes(new android.media.AudioAttributes.Builder()
+                                .setUsage(android.media.AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+                                .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
+                        .build();
+                am.requestAudioFocus(fr);
+                release = () -> { try { am.abandonAudioFocusRequest(fr); } catch (Exception e) { /* nada */ } };
+            } catch (Exception e) { release = null; }
+        }
         try {
             final android.media.ToneGenerator tg = new android.media.ToneGenerator(android.media.AudioManager.STREAM_MUSIC, 100);
-            final android.os.Handler h = new android.os.Handler(android.os.Looper.getMainLooper());
-            for (int k = 0; k < 3; k++) h.postDelayed(() -> tg.startTone(android.media.ToneGenerator.TONE_PROP_BEEP, 180), k * 320L);
-            h.postDelayed(tg::release, 1400);
+            for (int k = 0; k < 3; k++) h.postDelayed(() -> tg.startTone(android.media.ToneGenerator.TONE_PROP_BEEP, 180), 150 + k * 320L);
+            h.postDelayed(tg::release, 1550);
         } catch (Exception e) { /* sin audio */ }
+        if (release != null) h.postDelayed(release, 1700);
     }
 
     static String status(Context c) {

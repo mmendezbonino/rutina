@@ -14,7 +14,7 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}
 .upd{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:30;display:flex;align-items:center;gap:12px;background:var(--fg);color:var(--bg);padding:8px 8px 8px 16px;border-radius:999px;font:700 .9rem var(--font);box-shadow:0 8px 24px rgba(0,0,0,.3);white-space:nowrap}
 .upd button{font:800 .85rem var(--font);border:0;border-radius:999px;padding:8px 14px;background:var(--rojo,var(--accent));color:#fff;cursor:pointer}</style>
-<script>window.__PWA=true;window.__FREE=true;window.__APP_VERSION="2026.12.07-1";</script>
+<script>window.__PWA=true;window.__FREE=true;window.__APP_VERSION="2026.12.10-2";</script>
 </head>
 <body>
 <div id="upd" class="upd" hidden>Hay una versión nueva <button type="button">Actualizar</button></div>
@@ -119,6 +119,14 @@ button:disabled{opacity:.35;cursor:default}
 /* workout */
 .wbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;background:var(--bg);margin-inline:-16px;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
 .wbar .clock{font-weight:700;font-size:1.05rem}
+.music{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:16px;padding:10px 12px;box-shadow:var(--shadow,0 1px 2px rgba(0,0,0,.06));margin-bottom:12px}
+.music .art{width:48px;height:48px;border-radius:10px;flex:none;object-fit:cover;background:var(--accent-soft);display:grid;place-items:center;color:var(--azul);border:0;padding:0}
+.music .mi{flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit}
+.music .mt{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music .ma{font-size:.82rem;color:var(--fg-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music .mb{width:40px;height:40px;border-radius:50%;border:0;background:none;color:var(--fg);display:grid;place-items:center;flex:none}
+.music .mb.pp{background:var(--azul);color:#fff}
+.music .mb:disabled{opacity:.35}
 .wbar .prog{font-size:.8rem;color:var(--fg-3);font-weight:600}
 .pbar{height:4px;border-radius:2px;background:var(--surface-3);overflow:hidden;margin-top:6px}
 .pbar i{display:block;height:100%;background:var(--ok);transition:width .3s}
@@ -726,6 +734,28 @@ function nextUp(w){ const c=curPos(w); if(!c) return '';
   if(e.type==='fuerza'){ const left=e.sets.slice(c.si).filter(s=>!s.done).length; if(left>1) return `${e.name} · serie ${c.si+2} de ${e.sets.length}` }
   for(let i=c.ei+1;i<w.entries.length;i++){const n=w.entries[i]; const nd=n.type==='fuerza'?n.sets.some(s=>!s.done):!n.done; if(nd){const ex=r.exercises.find(x=>x.id===n.exId)||{}; return n.type==='fuerza'?`${n.name} · ${n.sets.length} × ${ex.reps||''}`:`${n.name} · ${ex.reps||''} min`}}
   return 'Terminar entrenamiento' }
+// ---------- música integrada (app de Android 9+): muestra y controla lo que suena en YT Music, Spotify… ----------
+const MUSIC_ON=()=>NATIVE&&nativeV()>=9&&S.plan.music!==false;
+const YTM='com.google.android.apps.youtube.music';
+const MI={prev:'<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5.5v13L9.5 12z"/></svg>',
+  next:'<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5.5v13L14.5 12z"/></svg>',
+  play:'<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
+  pause:'<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>',
+  note:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>'};
+function musicInner(){ const m=S.music;
+  if(!m) return `<div class="art">${MI.note}</div><div class="mi"><div class="mt">Música</div><div class="ma">Conectando…</div></div>`;
+  if(!m.perm) return `<div class="art">${MI.note}</div><div class="mi"><div class="mt">Música</div><div class="ma">Mirá y controlá YT Music desde acá</div></div><button class="btn sm primary" data-act="mu-grant">Conectar</button>`;
+  if(!m.pkg) return `<div class="art">${MI.note}</div><div class="mi"><div class="mt">Sin música</div><div class="ma">Poné algo y aparece acá</div></div><button class="btn sm" data-act="mu-open" data-pkg="${YTM}">Abrir YT Music</button>`;
+  const art=m.art?`<img class="art" src="${esc(m.art)}" alt="">`:`<div class="art">${MI.note}</div>`;
+  return `<button class="mi" style="display:flex;gap:12px;align-items:center" data-act="mu-open" aria-label="Abrir ${esc(m.app||'la música')}">${art}<span style="min-width:0;flex:1"><span class="mt" style="display:block">${esc(m.title||m.app||'Música')}</span><span class="ma" style="display:block">${esc([m.artist,m.app].filter(Boolean).join(' · '))}</span></span></button>
+    <button class="mb" data-act="mu" data-c="prev" aria-label="Anterior" ${m.prev?'':'disabled'}>${MI.prev}</button><button class="mb pp" data-act="mu" data-c="toggle" aria-label="${m.playing?'Pausar':'Reproducir'}">${m.playing?MI.pause:MI.play}</button><button class="mb" data-act="mu" data-c="next" aria-label="Siguiente" ${m.next?'':'disabled'}>${MI.next}</button>`;
+}
+function musicHTML(){ return MUSIC_ON()?`<div class="music" id="music">${musicInner()}</div>`:'' }
+window.__music=j=>{ S.music=j; const el=document.getElementById('music'); if(el) el.innerHTML=musicInner() };
+// escucha la música solo con la pantalla de entrenamiento abierta
+function musicSync(){ const want=!!(S.workout&&S.tab==='hoy'&&MUSIC_ON());
+  if(want&&!S.musicOn){ S.musicOn=true; try{NATIVE.musicStart()}catch(e){} }
+  else if(!want&&S.musicOn){ S.musicOn=false; try{NATIVE.musicStop()}catch(e){} } }
 function viewWorkout(){
   const w=S.workout; const r=S.plan.routines[w.key]||{exercises:[]}; const c=colorOf(w.key);
   const doneSets=w.entries.reduce((a,e)=>a+(e.type==='fuerza'?e.sets.filter(s=>s.done).length:(e.done?1:0)),0);
@@ -737,6 +767,7 @@ function viewWorkout(){
   if(S.confirmFinish){
     h+=`<div class="confirm"><span style="flex:1;min-width:180px">¿Guardar el entrenamiento? Se guardan las series marcadas.</span><button class="btn sm primary" data-act="finish2">Guardar</button><button class="btn sm" data-act="finishno">Seguir</button><button class="btn sm danger" data-act="discard">Descartar</button></div>`;
   }
+  h+=musicHTML();
   { const any=w.entries.some(e=>e.type==='cardio'?+e.cardio.min>0:e.sets.some(x=>x.done)); h+=warmHTML(r,!any) }
   h+=w.entries.map((e,ei)=>{
     const ex=r.exercises.find(x=>x.id===e.exId)||{reps:'',rest:90};
@@ -865,6 +896,7 @@ function viewRut(){
   if(FREE) h+=S.confirmRdel?`<div class="confirm"><span style="flex:1">¿Borrar la rutina «${esc(d.name)}»? Tus entrenamientos ya registrados no se borran.</span><button class="btn sm danger" data-act="rdel2">Borrar</button><button class="btn sm" data-act="rdelno">Cancelar</button></div>`:`<button class="btn sm text danger" style="align-self:flex-start;padding:0" data-act="rdel">Borrar esta rutina</button>`;
   h+=`<section class="section"><div class="section-h"><h2>Semana</h2></div><div class="group sched">${[1,2,3,4,5,6,0].map(dw=>`<div class="row"><label class="row-main row-title" for="sch-${dw}">${DAYNAMES[dw]}</label><select id="sch-${dw}" data-act="sched" data-d="${dw}"><option value="">Descanso</option>${keys.map(k=>`<option value="${k}" ${S.plan.schedule[dw]===k?'selected':''}>${esc(S.plan.routines[k].name)}</option>`).join('')}</select></div>`).join('')}</div></section>`;
   h+=avisosSection();
+  h+=musicSection();
   h+=hcSection();
   h+=backupSection();
   return h;
@@ -876,6 +908,7 @@ function render(){
   app.innerHTML = S.tab==='hoy'?viewHoy():S.tab==='hist'?viewHist():viewRut();
   document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===S.tab?'page':'false'));
   if(f){const el=document.getElementById(f); if(el&&el.tagName==='INPUT') el.focus()}
+  musicSync();
 }
 
 
@@ -885,7 +918,7 @@ const IS_PWA=!!window.__PWA, APP_VERSION=window.__APP_VERSION||'';
 function backupJSON(){return JSON.stringify({app:'cuaderno-rutina',v:1,exportedAt:new Date().toISOString(),plan:S.plan,sessions:S.sessions.map(({_id,...r})=>r)})}
 // avisos de descanso en la app de Android: muestra si están bloqueados y deja probarlos
 const APK_URL='https://github.com/mmendezbonino/rutina/releases/download/apk/cuaderno-rutina.apk';
-const APK_V=8; // versión del puente Android que trae la última APK publicada
+const APK_V=9; // versión del puente Android que trae la última APK publicada
 function nativeStatus(){ if(!NATIVE) return null; try{ if(!NATIVE.version||NATIVE.version()<APK_V) return {old:true}; return JSON.parse(NATIVE.status()) }catch(e){ return {old:true} } }
 function notifProblem(st){ if(!st||st.old) return ''; if(!st.on) return 'Las notificaciones de la app están apagadas'; if(st.imp===0) return 'El canal «Fin del descanso» está bloqueado'; if(st.imp>0&&st.imp<3) return 'El aviso está configurado sin sonido'; return '' }
 // ---------- Samsung Health (Health Connect, desde la app de Android) ----------
@@ -999,6 +1032,15 @@ function hcSection(){
   }
   return h+`</div></section>`;
 }
+function musicSection(){ if(!NATIVE||nativeV()<9) return '';
+  let duck=true; try{duck=NATIVE.duck()}catch(e){} let ok=false; try{ok=NATIVE.musicGranted()}catch(e){}
+  return `<section class="section"><div class="section-h"><h2>Música</h2></div><div class="card" style="gap:12px">
+    <label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" data-act="mu-show" ${S.plan.music!==false?'checked':''} style="width:20px;height:20px"> Mostrar la música en el entrenamiento</label>
+    <label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" data-act="mu-duck" ${duck?'checked':''} style="width:20px;height:20px"> Bajar la música mientras suena el pitido del descanso</label>
+    <p class="muted" style="margin:0;font-size:.85rem">${ok?'Conectada: la app ve y controla lo que suena en YT Music, Spotify o cualquier reproductor.':'Para ver y controlar YT Music desde la app, Android pide habilitar el «acceso a notificaciones» para Rutina. La app no lee tus notificaciones: lo usa solo para la música.'}</p>
+    ${ok?'':'<button class="btn primary" data-act="mu-grant" style="align-self:flex-start">Conectar la música</button>'}
+  </div></section>`;
+}
 function avisosSection(){ const st=nativeStatus(); if(!st) return '';
   let h=`<section class="section"><div class="section-h"><h2>Aviso de descanso</h2></div><div class="card" style="gap:12px">`;
   if(st.old) h+=`<p class="muted" style="margin:0;font-size:.9rem">Hay una versión nueva de la app de Android: el descanso aparece con su cuenta regresiva en la pantalla de bloqueo y el pitido suena en hora con la pantalla apagada. Bajala e instalala encima (no se borra nada).</p><a class="btn primary" href="${APK_URL}">Bajar la app nueva</a>`;
@@ -1010,7 +1052,7 @@ function avisosSection(){ const st=nativeStatus(); if(!st) return '';
     const WM=[['off','Apagado'],['media','Control de música'],['notif','Notificación']];
     h+=`<div style="border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px"><div style="font-weight:700">Contador en la pulsera o el reloj</div>
       <div class="seg" role="radiogroup" aria-label="Contador en la pulsera" style="display:flex;gap:6px;flex-wrap:wrap">${WM.map(([k,l])=>`<button class="btn${wm===k?' primary':''}" role="radio" aria-checked="${wm===k}" data-act="wear" data-m="${k}">${l}</button>`).join('')}</div>
-      <p class="muted" style="margin:0;font-size:.85rem">${wm==='media'?'Durante el descanso, la pulsera muestra la cuenta regresiva en el control de música. ⏭ salta el descanso y ⏮ suma 15 s. Mientras dura, los botones de música controlan el descanso, no tu música.':wm==='notif'?'Durante el descanso, cada 15 s se actualiza una notificación con el tiempo que queda. Si la pulsera vibra en cada actualización, probá «Control de música».':'Para verlo en la Fit3, activá «Rutina» en Galaxy Wearable → Notificaciones. El aviso de fin de descanso llega a la pulsera igual.'}</p>
+      <p class="muted" style="margin:0;font-size:.85rem">${wm==='media'?'Durante el descanso, la pulsera muestra la cuenta regresiva en el control de música. ⏭ salta el descanso y ⏮ suma 15 s. Mientras dura, los botones de música controlan el descanso, no tu música: si usás la música integrada, conviene «Notificación».':wm==='notif'?'Durante el descanso, cada 15 s se actualiza una notificación con el tiempo que queda. Si la pulsera vibra en cada actualización, probá «Control de música».':'Para verlo en la Fit3, activá «Rutina» en Galaxy Wearable → Notificaciones. El aviso de fin de descanso llega a la pulsera igual.'}</p>
       <button class="btn" data-act="wear-test">Probar descanso de 40 s</button></div>`; }
   return h+`</div></section>`;
 }
@@ -1113,6 +1155,11 @@ document.addEventListener('click',async ev=>{
     case 'exhist': openExHist(t.dataset.ex); break;
     case 'note': openExHist(t.dataset.ex,true); break;
     case 'wear': try{NATIVE.setWearMode(t.dataset.m)}catch(e){} render(); break;
+    case 'mu': try{NATIVE.musicCmd(t.dataset.c)}catch(e){} break;
+    case 'mu-open': try{NATIVE.musicOpen(t.dataset.pkg||'')}catch(e){} break;
+    case 'mu-grant': try{NATIVE.musicGrant()}catch(e){} break;
+    case 'mu-show': S.plan.music=t.checked; try{await S.store.savePlan(S.plan)}catch(e){} break;
+    case 'mu-duck': try{NATIVE.setDuck(t.checked)}catch(e){} break;
     case 'hc-connect': try{NATIVE.hcConnect()}catch(e){toast('Necesitás la app nueva')} break;
     case 'hc-settings': try{NATIVE.hcSettings()}catch(e){} break;
     case 'hc-sync': toast('Guardando en Samsung Health…'); hcSyncAll(false); break;
