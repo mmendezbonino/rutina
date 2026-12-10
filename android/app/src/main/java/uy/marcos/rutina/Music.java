@@ -115,7 +115,9 @@ class Music {
         h.postDelayed(doPush, 120); // junta varios cambios seguidos en un solo aviso a la página
     }
 
-    private final Runnable doPush = () -> {
+    private final Runnable doPush = this::sendNow;
+
+    private void sendNow() {
         if (!on) return;
         try {
             JSONObject o = new JSONObject().put("perm", true);
@@ -139,7 +141,7 @@ class Music {
             }
             sink.send(o.toString());
         } catch (Exception e) { /* nada */ }
-    };
+    }
 
     void cmd(String what) {
         h.post(() -> {
